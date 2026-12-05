@@ -3,8 +3,9 @@ import { Menu, Phone, X } from 'lucide-react';
 import { COMPANY_INFO, SERVICES, type ServiceSlug } from '../data/siteData';
 
 interface NavbarProps {
-  currentPage: 'home' | 'gallery' | ServiceSlug;
+  currentPage: 'home' | 'gallery' | 'about' | ServiceSlug;
   onNavigateHome: () => void;
+  onNavigateAbout: () => void;
   onNavigateService: (slug: ServiceSlug) => void;
   onNavigateGallery: () => void;
   onScrollToLocation: () => void;
@@ -14,6 +15,7 @@ interface NavbarProps {
 export function Navbar({
   currentPage,
   onNavigateHome,
+  onNavigateAbout,
   onNavigateService,
   onNavigateGallery,
   onScrollToLocation,
@@ -112,6 +114,20 @@ export function Navbar({
             Gallery
           </a>
           <a
+            href="/about"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigateAbout();
+            }}
+            className={`whitespace-nowrap text-[11px] font-semibold tracking-wider uppercase transition-colors ${
+              currentPage === 'about'
+                ? 'text-[#28b0f0]'
+                : 'text-[#e2e8f0] hover:text-[#5ec7f8]'
+            }`}
+          >
+            About Us
+          </a>
+          <a
             href="#location-map"
             onClick={(e) => {
               e.preventDefault();
@@ -180,6 +196,16 @@ export function Navbar({
               className="rounded px-3 py-2.5 text-left text-sm font-medium text-[#5ec7f8] hover:bg-white/10"
             >
               Project Photo Gallery
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onNavigateAbout();
+              }}
+              className="rounded px-3 py-2.5 text-left text-sm font-medium text-[#5ec7f8] hover:bg-white/10"
+            >
+              About Us &amp; Team
             </button>
             <button
               type="button"

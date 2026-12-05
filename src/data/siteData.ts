@@ -78,6 +78,7 @@ export interface GalleryPhoto {
 
 export const COMPANY_INFO = {
   name: 'P. Moore Roofing Ltd',
+  founder: 'Perry Moore',
   established: '1998',
   landline: '01708 733932',
   mobile: '07973 965479',

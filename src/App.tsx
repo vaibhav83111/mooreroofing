@@ -17,12 +17,13 @@ import { Navbar } from './components/Navbar';
 import { RooferRepairScrollVideo } from './components/RooferRepairScrollVideo';
 import { ProjectGallerySection } from './components/ProjectGallerySection';
 import { GalleryPageView } from './components/GalleryPageView';
+import { AboutPageView } from './components/AboutPageView';
 import { LocationMapSection } from './components/LocationMapSection';
 import { RoofingChatbot } from './components/RoofingChatbot';
 import { ServicePageView } from './components/ServicePageView';
 import { QuoteSection } from './components/QuoteSection';
 
-type ActiveRoute = 'home' | 'gallery' | ServiceSlug;
+type ActiveRoute = 'home' | 'gallery' | 'about' | ServiceSlug;
 
 const HOTSPOT_TO_REPAIR_STAGE: Record<HotspotId, number> = {
   'roof-tiles': 1, // Roofer Fitting Natural Slate
@@ -36,6 +37,9 @@ function parseRouteFromLocation(): ActiveRoute {
   const path = window.location.pathname;
   if (/^\/gallery\/?$/i.test(path)) {
     return 'gallery';
+  }
+  if (/^\/about\/?$/i.test(path)) {
+    return 'about';
   }
   const match = path.match(/^\/services\/([a-z0-9-]+)\/?$/i);
   if (match) {
@@ -77,6 +81,16 @@ export function App() {
       window.history.pushState({}, '', '/gallery');
     }
     setCurrentRoute('gallery');
+    window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    });
+  }, []);
+
+  const navigateAbout = useCallback(() => {
+    if (window.location.pathname !== '/about') {
+      window.history.pushState({}, '', '/about');
+    }
+    setCurrentRoute('about');
     window.requestAnimationFrame(() => {
       window.scrollTo({ top: 0, behavior: 'auto' });
     });
@@ -164,6 +178,7 @@ export function App() {
       <Navbar
         currentPage={currentRoute}
         onNavigateHome={navigateHome}
+        onNavigateAbout={navigateAbout}
         onNavigateService={navigateService}
         onNavigateGallery={navigateGallery}
         onScrollToLocation={() => handleScrollToSection('location-map')}
@@ -175,6 +190,12 @@ export function App() {
           onBackToHome={navigateHome}
           onInspectIn3D={handleJumpToRepairStage}
           onOpenServicePage={navigateService}
+          onRequestQuote={(svcTitle) => handleRequestQuote(svcTitle)}
+        />
+      ) : currentRoute === 'about' ? (
+        <AboutPageView
+          onBackToHome={navigateHome}
+          onOpenGalleryPage={navigateGallery}
           onRequestQuote={(svcTitle) => handleRequestQuote(svcTitle)}
         />
       ) : currentRoute !== 'home' ? (
@@ -371,6 +392,14 @@ export function App() {
                       </span>
                     ))}
                   </div>
+                  <button
+                    type="button"
+                    onClick={navigateAbout}
+                    className="mt-6 inline-flex items-center gap-2 rounded-lg border border-[#28b0f0]/50 bg-white px-4 py-2.5 text-xs font-bold tracking-wider text-[#117eb5] uppercase shadow-sm transition-colors hover:bg-[#28b0f0] hover:text-white"
+                  >
+                    <span>Meet {COMPANY_INFO.founder} &amp; Our Team</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
                 </div>
 
                 <div className="grid gap-5 sm:grid-cols-2 lg:col-span-2">
@@ -504,6 +533,16 @@ export function App() {
             </p>
           </div>
           <div className="flex flex-wrap gap-5 text-xs text-slate-300">
+            <a
+              href="/about"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateAbout();
+              }}
+              className="font-semibold text-[#5ec7f8] hover:underline"
+            >
+              About Us
+            </a>
             <a
               href="/gallery"
               onClick={(e) => {
