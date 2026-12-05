@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  Compass,
-  Layers,
   MapPin,
   MessageSquare,
   Phone,
+  Play,
   RotateCcw,
   Send,
+  Wrench,
   X,
 } from 'lucide-react';
 import {
@@ -53,7 +53,7 @@ const INITIAL_MESSAGE: ChatMessage = {
   text: "Hello! Welcome to P. Moore Roofing Ltd (Established 1998). How can I help with your roof, roofline, chimney, or building project across Essex & North London?",
   actions: [
     {
-      label: 'Explore Roof Layers in 3D',
+      label: 'Watch Roof Repair Reel',
       kind: 'exploded',
     },
     {
@@ -79,7 +79,7 @@ function generateBotReply(rawInput: string): Omit<ChatMessage, 'id' | 'sender'> 
       text: 'We install seamless GRP fibreglass, one-piece EPDM rubber, and 3-layer torch-on felt flat roofs—ideal for rear extensions, dormers, porches, and garages, with warm-deck PIR insulation and up to 20–25 year system warranties.',
       actions: [
         {
-          label: 'Inspect Flat Roof in 3D',
+          label: 'Watch Repair Stage',
           kind: 'hotspot',
           hotspotId: 'flat-roof',
         },
@@ -108,7 +108,7 @@ function generateBotReply(rawInput: string): Omit<ChatMessage, 'id' | 'sender'> 
       text: 'We carry out full-removal uPVC and aluminium fascia, soffit, bargeboard, and rainwater gutter replacements—never capping over decayed timber—fitted with continuous eaves ventilation and bird-comb protection.',
       actions: [
         {
-          label: 'Inspect Roofline in 3D',
+          label: 'Watch Roofline Stage',
           kind: 'hotspot',
           hotspotId: 'fascias-gutters',
         },
@@ -139,7 +139,7 @@ function generateBotReply(rawInput: string): Omit<ChatMessage, 'id' | 'sender'> 
       text: `For leaks, slipped tiles, storm damage, chimney repointing, or Code 4/5 lead flashing, we provide honest photographic assessments and clear fixed quotes. For urgent help, call ${COMPANY_INFO.landline} or ${COMPANY_INFO.mobile}.`,
       actions: [
         {
-          label: 'Inspect Chimney in 3D',
+          label: 'Watch Chimney Leadwork',
           kind: 'hotspot',
           hotspotId: 'chimney-repairs',
         },
@@ -169,7 +169,7 @@ function generateBotReply(rawInput: string): Omit<ChatMessage, 'id' | 'sender'> 
       text: 'Established in 1998 and expanded into full residential building, we deliver single & two-storey extensions, loft conversions, garden rooms, and brickwork renovations backed by Gas Safe and NIC registered trades.',
       actions: [
         {
-          label: 'Inspect Extension in 3D',
+          label: 'Watch Extension Build',
           kind: 'hotspot',
           hotspotId: 'extensions',
         },
@@ -200,12 +200,12 @@ function generateBotReply(rawInput: string): Omit<ChatMessage, 'id' | 'sender'> 
       text: 'Our pitched roofs use natural Welsh & Spanish slate, clay or concrete tiles over BS 5534 breathable membrane, treated battens, dry-ridge ventilation, and Velux Certified skylight installations—typically completed in 4–8 working days.',
       actions: [
         {
-          label: 'Inspect Slate Roof in 3D',
+          label: 'Watch Slate Repair Stage',
           kind: 'hotspot',
           hotspotId: 'roof-tiles',
         },
         {
-          label: 'Explore 5 Roof Layers',
+          label: 'Play Full Repair Reel',
           kind: 'exploded',
         },
         {
@@ -269,7 +269,7 @@ function generateBotReply(rawInput: string): Omit<ChatMessage, 'id' | 'sender'> 
   }
 
   return {
-    text: `Thanks for getting in touch! P. Moore Roofing Ltd handles pitched slate & tiled roofs, GRP/EPDM flat roofs, fascias & gutters, chimney/leadwork repairs, and extensions across Essex & North London. Would you like a free survey or to inspect a part of our 3D house?`,
+    text: `Thanks for getting in touch! P. Moore Roofing Ltd handles pitched slate & tiled roofs, GRP/EPDM flat roofs, fascias & gutters, chimney/leadwork repairs, and extensions across Essex & North London. Would you like a free survey or to watch our roof repair showcase?`,
     actions: [
       {
         label: 'Request a Free Quote',
@@ -277,7 +277,7 @@ function generateBotReply(rawInput: string): Omit<ChatMessage, 'id' | 'sender'> 
         quoteService: 'Quality Roofing',
       },
       {
-        label: 'Explore Roof Layers',
+        label: 'Watch Roof Repair Reel',
         kind: 'exploded',
       },
       {
@@ -427,10 +427,10 @@ export function RoofingChatbot({
                         className="inline-flex items-center gap-1 rounded-full border border-[#28b0f0]/50 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#117eb5] shadow-xs transition-colors hover:bg-[#28b0f0] hover:text-white"
                       >
                         {act.kind === 'hotspot' && (
-                          <Compass className="h-3 w-3" aria-hidden="true" />
+                          <Wrench className="h-3 w-3" aria-hidden="true" />
                         )}
                         {act.kind === 'exploded' && (
-                          <Layers className="h-3 w-3" aria-hidden="true" />
+                          <Play className="h-3 w-3" aria-hidden="true" />
                         )}
                         {act.kind === 'map' && (
                           <MapPin className="h-3 w-3" aria-hidden="true" />

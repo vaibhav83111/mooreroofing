@@ -73,7 +73,7 @@ export function Navbar({
                 : 'text-[#e2e8f0] hover:text-[#5ec7f8]'
             }`}
           >
-            3D House
+            Repair Video
           </a>
           {[
             { slug: SERVICES[0].slug, label: 'Roofing' },
@@ -169,7 +169,7 @@ export function Navbar({
               }}
               className="rounded px-3 py-2.5 text-left text-sm font-medium text-white hover:bg-white/10"
             >
-              Interactive 3D Home
+              Roof Repair Video
             </button>
             <button
               type="button"

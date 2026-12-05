@@ -1,4 +1,4 @@
-import { ArrowLeft, CheckCircle2, Compass, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Play, ShieldCheck } from 'lucide-react';
 import { GALLERY_PHOTOS, SERVICES, type HotspotId, type ServiceSlug } from '../data/siteData';
 
 interface ServicePageViewProps {
@@ -31,7 +31,7 @@ export function ServicePageView({
           className="inline-flex items-center gap-2 text-xs font-bold tracking-wider text-[#117eb5] uppercase transition-colors hover:text-[#28b0f0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#28b0f0]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Back to 3D Property Showcase</span>
+          <span>Back to Roof Repair Showcase</span>
         </button>
 
         {/* Service Hero Split with High-Res Project Photograph */}
@@ -63,8 +63,8 @@ export function ServicePageView({
                 onClick={() => onInspectIn3D(service.hotspotId)}
                 className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-xs font-bold tracking-wider text-[#18212c] uppercase shadow-sm transition-colors hover:border-[#28b0f0] hover:text-[#117eb5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#28b0f0]"
               >
-                <Compass className="h-4 w-4 text-[#28b0f0]" aria-hidden="true" />
-                <span>Inspect on 3D House</span>
+                <Play className="h-4 w-4 text-[#28b0f0]" aria-hidden="true" />
+                <span>Watch Roof Repair Reel</span>
               </button>
             </div>
           </div>

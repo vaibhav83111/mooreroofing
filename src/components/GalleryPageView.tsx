@@ -4,9 +4,9 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  Compass,
   Expand,
   MapPin,
+  Play,
   X,
 } from 'lucide-react';
 import {
@@ -79,7 +79,7 @@ export function GalleryPageView({
           className="inline-flex items-center gap-2 text-xs font-bold tracking-wider text-[#117eb5] uppercase transition-colors hover:text-[#28b0f0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#28b0f0]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Back to 3D Property Showcase</span>
+          <span>Back to Roof Repair Showcase</span>
         </button>
 
         {/* Gallery Hero Header */}
@@ -210,8 +210,8 @@ export function GalleryPageView({
                     }
                     className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-[#117eb5]"
                   >
-                    <Compass className="h-3.5 w-3.5 text-[#28b0f0]" aria-hidden="true" />
-                    <span>View in 3D</span>
+                    <Play className="h-3.5 w-3.5 text-[#28b0f0]" aria-hidden="true" />
+                    <span>Watch Repair</span>
                   </button>
                 </div>
               </div>
