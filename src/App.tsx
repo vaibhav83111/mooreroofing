@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Award,
   CheckCircle2,
+  Phone,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
@@ -402,7 +403,51 @@ export function App() {
                   </button>
                 </div>
 
-                <div className="grid gap-5 sm:grid-cols-2 lg:col-span-2">
+                <div className="space-y-5 lg:col-span-2">
+                  {/* Compact Founder Spotlight Card on Front Page */}
+                  <article className="flex flex-col gap-4 rounded-2xl border border-[#28b0f0]/30 bg-white p-5 shadow-sm sm:flex-row sm:items-center">
+                    <img
+                      src="/images/about/founder-perry-moore.webp"
+                      alt="Perry Moore, Founder of P. Moore Roofing Ltd"
+                      loading="lazy"
+                      className="h-24 w-24 shrink-0 rounded-xl border border-slate-200 object-cover object-top shadow-xs sm:h-28 sm:w-28"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                          <span className="text-[10px] font-bold tracking-[0.16em] text-[#117eb5] uppercase">
+                            Founder &amp; Managing Director
+                          </span>
+                          <h3 className="font-display text-2xl font-semibold text-[#111923]">
+                            {COMPANY_INFO.founder}
+                          </h3>
+                        </div>
+                        <a
+                          href={`tel:${COMPANY_INFO.landline.replace(/\s+/g, '')}`}
+                          className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-[#f8fafd] px-3 py-1 text-xs font-bold text-[#117eb5] transition-colors hover:border-[#28b0f0]"
+                        >
+                          <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{COMPANY_INFO.landline}</span>
+                        </a>
+                      </div>
+                      <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                        Founded {COMPANY_INFO.name} in {COMPANY_INFO.established}.
+                        Personally oversees roof surveys, natural slate &amp;
+                        leadwork specifications, and honest fixed quotations
+                        across {COMPANY_INFO.area}.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={navigateAbout}
+                        className="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-[#117eb5] transition-colors hover:text-[#28b0f0] hover:underline"
+                      >
+                        <span>Read {COMPANY_INFO.founder}&rsquo;s story &amp; meet the team</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </article>
+
+                  <div className="grid gap-5 sm:grid-cols-2">
                   {[
                     {
                       icon: Award,
@@ -444,6 +489,7 @@ export function App() {
                       </div>
                     );
                   })}
+                  </div>
                 </div>
               </div>
             </div>
