@@ -3,7 +3,6 @@ import {
   ArrowRight,
   Award,
   CheckCircle2,
-  Play,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
@@ -220,9 +219,9 @@ export function App() {
                   </h2>
                 </div>
                 <p className="max-w-md text-sm leading-relaxed text-slate-600">
-                  Select any service below to view technical specifications and
-                  completed project photos, or jump straight to that step in our
-                  roofer repair video above.
+                  Select any service below to view technical specifications,
+                  written guarantees, and completed project photographs across
+                  Essex &amp; North London.
                 </p>
               </div>
 
@@ -244,14 +243,6 @@ export function App() {
                         <span className="absolute bottom-3 left-4 text-[11px] font-bold tracking-[0.16em] text-white uppercase">
                           0{idx + 1} · {svc.title}
                         </span>
-                        <button
-                          type="button"
-                          onClick={() => handleJumpToRepairStage(svc.hotspotId)}
-                          className="absolute right-3 bottom-2.5 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[10px] font-bold text-[#111923] shadow transition-colors hover:bg-[#28b0f0] hover:text-white"
-                        >
-                          <Play className="h-3 w-3" aria-hidden="true" />
-                          <span>Watch Stage</span>
-                        </button>
                       </div>
 
                       <div className="p-6">
@@ -305,32 +296,32 @@ export function App() {
                   </article>
                 ))}
 
-                {/* Interactive Roof Repair Reel Promo Card */}
+                {/* Free Site Survey & Quotation Card */}
                 <article className="flex flex-col justify-between rounded-2xl border border-[#28b0f0]/40 bg-gradient-to-br from-[#13202e] to-[#1a2c3e] p-6 text-white shadow-md">
                   <div>
-                    <Play
+                    <ShieldCheck
                       className="h-9 w-9 text-[#5ec7f8]"
                       aria-hidden="true"
                     />
                     <span className="mt-4 inline-block text-[10px] font-bold tracking-[0.18em] text-[#5ec7f8] uppercase">
-                      Roofers on Site
+                      Established 1998
                     </span>
                     <h3 className="font-display mt-1 text-3xl font-semibold text-white">
-                      Watch Our Craft in Motion
+                      Free Roof Survey &amp; Quote
                     </h3>
                     <p className="mt-3 text-sm leading-relaxed text-slate-200">
-                      See every step of how our roofers strip damaged tiles, fit
-                      breathable underlay and treated battens, nail natural slate,
-                      and dress Code 4/5 lead chimney flashing.
+                      Honest physical roof inspections, clear photographic
+                      findings, and fixed itemised quotations across Essex and
+                      North London with no obligation.
                     </p>
                   </div>
                   <button
                     type="button"
-                    onClick={() => handleJumpToRepairStage('roof-tiles')}
+                    onClick={() => handleRequestQuote('Quality Roofing')}
                     className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#28b0f0] px-4 py-3 text-xs font-bold tracking-[0.12em] text-white uppercase shadow transition-colors hover:bg-[#49bef4]"
                   >
-                    <Play className="h-4 w-4" aria-hidden="true" />
-                    <span>Play Roof Repair Reel</span>
+                    <span>Request Free Quote</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
                 </article>
               </div>
