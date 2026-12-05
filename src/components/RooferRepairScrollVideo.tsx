@@ -4,104 +4,79 @@ import {
   Pause,
   Play,
   ShieldCheck,
+  Volume2,
+  VolumeX,
   Wrench,
 } from 'lucide-react';
 
-interface RepairStage {
+interface VideoChapter {
   id: string;
   order: string;
   title: string;
   shortLabel: string;
   caption: string;
-  src: string;
-  panX: number;
-  panY: number;
-  zoomFrom: number;
-  zoomTo: number;
+  startFrac: number;
+  endFrac: number;
+  focusFrac: number;
 }
 
-const REPAIR_STAGES: RepairStage[] = [
+const VIDEO_CHAPTERS: VideoChapter[] = [
   {
-    id: 'strip-survey',
+    id: 'overview',
     order: '01',
-    title: 'Roof Strip & Survey',
-    shortLabel: 'Survey',
+    title: 'British Period Property Overview',
+    shortLabel: 'Overview',
     caption:
-      'Roofers inspect slipped tiles, decayed battens, and chimney junctions before stripping compromised sections cleanly.',
-    src: '/images/repair/repair-01-strip-survey.webp',
-    panX: -0.02,
-    panY: -0.01,
-    zoomFrom: 1.0,
-    zoomTo: 1.07,
+      'Aerial approach to a classic red-brick residential home with pitched Welsh slate roof and triple brick chimneys.',
+    startFrac: 0.0,
+    endFrac: 0.22,
+    focusFrac: 0.06,
   },
   {
-    id: 'battens-prep',
+    id: 'slate-fitting',
     order: '02',
-    title: 'Membrane & Treated Battens',
-    shortLabel: 'Batten',
+    title: 'Roofer Fitting Natural Slate',
+    shortLabel: 'Fitting',
     caption:
-      'Breathable waterproof underlay and BS 5534 graded treated battens are fixed across straight, measured gauge lines.',
-    src: '/images/repair/repair-02-battens-prep.webp',
-    panX: 0.02,
-    panY: 0.01,
-    zoomFrom: 1.02,
-    zoomTo: 1.08,
+      'Qualified craftsman in full harness positioning and fixing natural dark slate courses over graded timber battens.',
+    startFrac: 0.22,
+    endFrac: 0.45,
+    focusFrac: 0.31,
   },
   {
-    id: 'slate-dressing',
+    id: 'restoration',
     order: '03',
-    title: 'Natural Slate Grading & Dressing',
-    shortLabel: 'Slate',
+    title: 'Aged vs. Restored Roof Surface',
+    shortLabel: 'Restore',
     caption:
-      'Skilled slaters sort, hole, and hand-trim replacement Welsh slate on site to match thickness and course line.',
-    src: '/images/repair/repair-03-slate-dressing.webp',
-    panX: 0.01,
-    panY: -0.02,
-    zoomFrom: 1.0,
-    zoomTo: 1.06,
+      'Side-by-side transformation from weathered, mossy slates to clean, freshly dressed natural slate and ridge work.',
+    startFrac: 0.45,
+    endFrac: 0.67,
+    focusFrac: 0.56,
   },
   {
-    id: 'nailing-slates',
+    id: 'leadwork',
     order: '04',
-    title: 'Copper-Nailed Slate Fixing',
-    shortLabel: 'Fix',
-    caption:
-      'New slates are individually positioned and copper-nailed neatly into battens over breathable membrane.',
-    src: '/images/repair/repair-04-nailing-slates.webp',
-    panX: -0.02,
-    panY: 0.02,
-    zoomFrom: 1.01,
-    zoomTo: 1.08,
-  },
-  {
-    id: 'lead-flashing',
-    order: '05',
-    title: 'Stepped Code 4/5 Leadwork',
+    title: 'Stepped Leadwork & Roofline',
     shortLabel: 'Lead',
     caption:
-      'Chimney stacks and valley junctions are waterproofed with freshly dressed stepped lead flashing and mortar pointing.',
-    src: '/images/repair/repair-05-lead-flashing.webp',
-    panX: 0.02,
-    panY: -0.01,
-    zoomFrom: 1.0,
-    zoomTo: 1.06,
+      'Close-up craftsmanship on stepped Code 4/5 chimney lead flashing, tight slate courses, and black eaves guttering.',
+    startFrac: 0.67,
+    endFrac: 0.88,
+    focusFrac: 0.77,
   },
   {
-    id: 'completed-roof',
-    order: '06',
-    title: 'Completed Weatherproof Roof',
+    id: 'complete',
+    order: '05',
+    title: 'Weatherproof Roof Sign-Off',
     shortLabel: 'Done',
     caption:
-      'Ventilated dry-ridge capping fitted, gutters cleared, and roof inspected for decades of Essex & London protection.',
-    src: '/images/repair/repair-06-completed-roof.webp',
-    panX: 0.0,
-    panY: 0.0,
-    zoomFrom: 1.02,
-    zoomTo: 1.0,
+      'Complete architectural finish built to protect homes across Essex and North London for decades.',
+    startFrac: 0.88,
+    endFrac: 1.0,
+    focusFrac: 0.94,
   },
 ];
-
-const REEL_DURATION_SEC = 15;
 
 interface RooferRepairScrollVideoProps {
   onRequestQuote: (serviceTitle?: string) => void;
@@ -109,38 +84,11 @@ interface RooferRepairScrollVideoProps {
   jumpStageSignal?: { index: number; nonce: number } | null;
 }
 
-function drawCoverImage(
-  ctx: CanvasRenderingContext2D,
-  img: HTMLImageElement,
-  canvasW: number,
-  canvasH: number,
-  zoom: number,
-  panX: number,
-  panY: number,
-  alpha: number
-) {
-  if (!img.complete || img.naturalWidth === 0 || alpha <= 0.001) return;
-  ctx.save();
-  ctx.globalAlpha = alpha;
-
-  const imgRatio = img.naturalWidth / img.naturalHeight;
-  const canvasRatio = canvasW / canvasH;
-  let drawW = canvasW;
-  let drawH = canvasH;
-
-  if (imgRatio > canvasRatio) {
-    drawH = canvasH * zoom;
-    drawW = drawH * imgRatio;
-  } else {
-    drawW = canvasW * zoom;
-    drawH = drawW / imgRatio;
+function getChapterIndexForProgress(p: number): number {
+  for (let i = 0; i < VIDEO_CHAPTERS.length; i++) {
+    if (p <= VIDEO_CHAPTERS[i].endFrac) return i;
   }
-
-  const offsetX = (canvasW - drawW) * 0.5 + panX * canvasW;
-  const offsetY = (canvasH - drawH) * 0.5 + panY * canvasH;
-
-  ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
-  ctx.restore();
+  return VIDEO_CHAPTERS.length - 1;
 }
 
 export function RooferRepairScrollVideo({
@@ -149,80 +97,59 @@ export function RooferRepairScrollVideo({
   jumpStageSignal,
 }: RooferRepairScrollVideoProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const loadedImagesRef = useRef<HTMLImageElement[]>([]);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   const targetProgressRef = useRef(0);
-  const renderedProgressRef = useRef(0);
+  const smoothedProgressRef = useRef(0);
   const isPlayingRef = useRef(false);
 
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+  const [duration, setDuration] = useState(8);
   const [uiProgress, setUiProgress] = useState(0);
-  const [activeStageIdx, setActiveStageIdx] = useState(0);
-  const [framesDecoded, setFramesDecoded] = useState(false);
+  const [activeChapterIdx, setActiveChapterIdx] = useState(0);
+  const [videoReady, setVideoReady] = useState(false);
 
-  const syncUiFromProgress = useCallback((p: number) => {
+  const syncUi = useCallback((p: number) => {
     const clamped = Math.max(0, Math.min(1, p));
-    const idx = Math.min(
-      REPAIR_STAGES.length - 1,
-      Math.floor(clamped * REPAIR_STAGES.length)
-    );
+    const idx = getChapterIndexForProgress(clamped);
     setUiProgress((prev) => (Math.abs(prev - clamped) > 0.004 ? clamped : prev));
-    setActiveStageIdx((prev) => (prev === idx ? prev : idx));
+    setActiveChapterIdx((prev) => (prev === idx ? prev : idx));
   }, []);
 
-  // Jump cleanly to a requested stage when triggered from other sections/chatbot
+  // Jump cleanly to a requested video chapter when triggered from service cards, gallery, or chatbot
   useEffect(() => {
     if (!jumpStageSignal) return;
     const clampedIdx = Math.max(
       0,
-      Math.min(REPAIR_STAGES.length - 1, jumpStageSignal.index)
+      Math.min(VIDEO_CHAPTERS.length - 1, jumpStageSignal.index)
     );
-    const targetP = (clampedIdx + 0.15) / REPAIR_STAGES.length;
-    targetProgressRef.current = targetP;
-    isPlayingRef.current = true;
+    const focusFrac = VIDEO_CHAPTERS[clampedIdx].focusFrac;
+    targetProgressRef.current = focusFrac;
+    smoothedProgressRef.current = focusFrac;
+
+    const vid = videoRef.current;
+    if (vid && vid.duration) {
+      vid.currentTime = Math.min(vid.duration - 0.04, focusFrac * vid.duration);
+      void vid.play().catch(() => {});
+    }
+
     const id = window.requestAnimationFrame(() => {
-      setIsPlaying(true);
-      syncUiFromProgress(targetP);
+      isPlayingRef.current = Boolean(vid && !vid.paused);
+      setIsPlaying(Boolean(vid && !vid.paused));
+      syncUi(focusFrac);
     });
     return () => window.cancelAnimationFrame(id);
-  }, [jumpStageSignal, syncUiFromProgress]);
+  }, [jumpStageSignal, syncUi]);
 
-  // Preload all 6 roofer repair frames for tear-free canvas scrubbing
+  // Map scroll position within the compact showcase section directly to video progress
   useEffect(() => {
-    let mounted = true;
-    const imgs: HTMLImageElement[] = REPAIR_STAGES.map((stage) => {
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = stage.src;
-      return img;
-    });
-    loadedImagesRef.current = imgs;
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (reducedMotion) return;
 
-    Promise.all(
-      imgs.map(
-        (img) =>
-          new Promise<void>((resolve) => {
-            if (img.complete) {
-              resolve();
-            } else {
-              img.onload = () => resolve();
-              img.onerror = () => resolve();
-            }
-          })
-      )
-    ).then(() => {
-      if (mounted) setFramesDecoded(true);
-    });
-
-    return () => {
-      mounted = false;
-    };
-  }, []);
-
-  // Scroll listener maps page scroll progress smoothly to video timeline [0..1]
-  useEffect(() => {
-    const updateFromScroll = () => {
+    const handleScroll = () => {
       const el = sectionRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
@@ -230,208 +157,177 @@ export function RooferRepairScrollVideo({
       const scrolled = Math.min(Math.max(-rect.top, 0), totalScrollable);
       const p = scrolled / totalScrollable;
 
-      if (!isPlayingRef.current || scrolled > 8) {
-        if (scrolled > 8 && isPlayingRef.current) {
+      if (scrolled > 6) {
+        if (isPlayingRef.current) {
           isPlayingRef.current = false;
           setIsPlaying(false);
+          videoRef.current?.pause();
         }
         targetProgressRef.current = p;
-        syncUiFromProgress(p);
+        syncUi(p);
+      } else if (!isPlayingRef.current) {
+        targetProgressRef.current = 0;
+        syncUi(0);
       }
     };
 
-    updateFromScroll();
-    window.addEventListener('scroll', updateFromScroll, { passive: true });
-    return () => window.removeEventListener('scroll', updateFromScroll);
-  }, [syncUiFromProgress]);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [syncUi]);
 
-  // Smooth 60fps Canvas Compositor (interpolates scroll/play progress + Ken Burns pan + optical cross-dissolve)
+  // Smooth non-blocking RAF seek loop: never stacks seeks while video is decoding
   useEffect(() => {
     let rafId = 0;
-    let lastTime = performance.now();
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
 
-    const renderLoop = (now: number) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
+    const tick = () => {
+      const vid = videoRef.current;
+      if (vid && vid.readyState >= 2 && Number.isFinite(vid.duration) && vid.duration > 0) {
+        const dur = vid.duration;
+        if (isPlayingRef.current && !vid.paused) {
+          const p = Math.min(1, vid.currentTime / dur);
+          targetProgressRef.current = p;
+          smoothedProgressRef.current = p;
+          syncUi(p);
+        } else {
+          const target = targetProgressRef.current;
+          const next =
+            smoothedProgressRef.current +
+            (target - smoothedProgressRef.current) * 0.28;
+          smoothedProgressRef.current = next;
 
-      if (isPlayingRef.current) {
-        let next = targetProgressRef.current + dt / REEL_DURATION_SEC;
-        if (next >= 1) next = 0;
-        targetProgressRef.current = next;
-        syncUiFromProgress(next);
-      }
-
-      const target = targetProgressRef.current;
-      const current = renderedProgressRef.current;
-      const smoothed = reducedMotion
-        ? target
-        : current + (target - current) * Math.min(1, dt * 11);
-      renderedProgressRef.current = smoothed;
-
-      const canvas = canvasRef.current;
-      const ctx = canvas?.getContext('2d');
-      const imgs = loadedImagesRef.current;
-
-      if (canvas && ctx && imgs.length === REPAIR_STAGES.length) {
-        const w = canvas.width;
-        const h = canvas.height;
-        const segCount = REPAIR_STAGES.length - 1;
-        const scaled = smoothed * segCount;
-        const idxA = Math.min(segCount - 1, Math.floor(scaled));
-        const idxB = Math.min(REPAIR_STAGES.length - 1, idxA + 1);
-        const localT = scaled - idxA;
-
-        // Smooth video cross-dissolve across the last 35% of each stage segment
-        const dissolve =
-          localT < 0.65 ? 0 : (localT - 0.65) / 0.35;
-        const smoothDissolve = dissolve * dissolve * (3 - 2 * dissolve);
-
-        const stageA = REPAIR_STAGES[idxA];
-        const stageB = REPAIR_STAGES[idxB];
-
-        ctx.clearRect(0, 0, w, h);
-
-        const zoomA = reducedMotion
-          ? 1.02
-          : stageA.zoomFrom + (stageA.zoomTo - stageA.zoomFrom) * localT;
-        const zoomB = reducedMotion
-          ? 1.02
-          : stageB.zoomFrom + (stageB.zoomTo - stageB.zoomFrom) * smoothDissolve * 0.25;
-
-        drawCoverImage(
-          ctx,
-          imgs[idxA],
-          w,
-          h,
-          zoomA,
-          reducedMotion ? 0 : stageA.panX * localT,
-          reducedMotion ? 0 : stageA.panY * localT,
-          1
-        );
-
-        if (smoothDissolve > 0.002 && idxB !== idxA) {
-          drawCoverImage(
-            ctx,
-            imgs[idxB],
-            w,
-            h,
-            zoomB,
-            0,
-            0,
-            smoothDissolve
-          );
+          const desiredTime = Math.min(dur - 0.03, Math.max(0, next * dur));
+          if (!vid.seeking && Math.abs(vid.currentTime - desiredTime) > 0.04) {
+            vid.currentTime = desiredTime;
+          }
         }
       }
-
-      rafId = window.requestAnimationFrame(renderLoop);
+      rafId = window.requestAnimationFrame(tick);
     };
 
-    rafId = window.requestAnimationFrame(renderLoop);
+    rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, [syncUiFromProgress]);
+  }, [syncUi]);
 
   const handleTogglePlay = () => {
-    setIsPlaying((prev) => {
-      const next = !prev;
-      isPlayingRef.current = next;
-      return next;
-    });
+    const vid = videoRef.current;
+    if (!vid) return;
+
+    if (vid.paused) {
+      isPlayingRef.current = true;
+      setIsPlaying(true);
+      void vid.play().catch(() => {
+        isPlayingRef.current = false;
+        setIsPlaying(false);
+      });
+    } else {
+      vid.pause();
+      isPlayingRef.current = false;
+      setIsPlaying(false);
+    }
+  };
+
+  const handleToggleMute = () => {
+    const vid = videoRef.current;
+    const nextMuted = !isMuted;
+    if (vid) vid.muted = nextMuted;
+    setIsMuted(nextMuted);
   };
 
   const handleScrub = (nextVal: number) => {
+    const vid = videoRef.current;
+    if (vid && !vid.paused) {
+      vid.pause();
+    }
     isPlayingRef.current = false;
     setIsPlaying(false);
     targetProgressRef.current = nextVal;
-    syncUiFromProgress(nextVal);
+    smoothedProgressRef.current = nextVal;
+    if (vid && vid.readyState >= 2 && vid.duration > 0 && !vid.seeking) {
+      vid.currentTime = Math.min(vid.duration - 0.03, nextVal * vid.duration);
+    }
+    syncUi(nextVal);
   };
 
-  const handleSelectStage = (idx: number) => {
-    isPlayingRef.current = false;
-    setIsPlaying(false);
-    const p =
-      REPAIR_STAGES.length > 1
-        ? idx / (REPAIR_STAGES.length - 1)
-        : 0;
-    targetProgressRef.current = p;
-    syncUiFromProgress(p);
+  const handleSelectChapter = (idx: number) => {
+    const focusFrac = VIDEO_CHAPTERS[idx].focusFrac;
+    handleScrub(focusFrac);
   };
 
-  const activeStage = REPAIR_STAGES[activeStageIdx];
-  const elapsedSec = (uiProgress * REEL_DURATION_SEC).toFixed(1).padStart(4, '0');
+  const activeChapter = VIDEO_CHAPTERS[activeChapterIdx];
+  const currentSec = (uiProgress * duration).toFixed(1).padStart(4, '0');
+  const totalSec = duration.toFixed(1).padStart(4, '0');
 
   return (
     <section
       ref={sectionRef}
       id="repair-showcase"
       aria-label="Roofer Repair Scroll Video Showcase"
-      className="relative h-[195vh] bg-[#111822] text-white sm:h-[215vh]"
+      className="relative h-[185vh] bg-[#111822] text-white sm:h-[205vh]"
     >
       <div className="sticky top-14 flex min-h-[calc(100vh-3.5rem)] items-center pt-2.5 pb-14 sm:top-16 sm:min-h-[calc(100vh-4rem)] sm:py-8">
         <div className="mx-auto w-full max-w-7xl px-3.5 sm:px-6 lg:px-8">
           <div className="grid items-center gap-3.5 sm:gap-6 lg:grid-cols-12 lg:gap-10">
-            {/* RIGHT ON DESKTOP, TOP ON MOBILE: Small Scroll-Scrubbed Roofer Repair Video */}
+            {/* RIGHT ON DESKTOP, TOP ON MOBILE: Real Scroll-Scrubbed MP4 Roofer Video */}
             <div className="order-1 lg:order-2 lg:col-span-7">
               <div className="overflow-hidden rounded-2xl border border-white/15 bg-[#0a1017] shadow-2xl">
-                {/* Video Stage Header Overlay */}
                 <div className="relative aspect-video w-full overflow-hidden bg-[#0a1017]">
-                  {/* Zero-flash initial image until all 6 WebP video frames finish decoding */}
-                  {!framesDecoded && (
-                    <img
-                      src={REPAIR_STAGES[0].src}
-                      alt="Skilled P. Moore Roofing slater repairing roof tiles and lead flashing"
-                      className="h-full w-full object-cover"
-                    />
-                  )}
-                  <canvas
-                    ref={canvasRef}
-                    width={1280}
-                    height={720}
-                    aria-label={`Scroll video stage ${activeStage.order}: ${activeStage.title}`}
+                  <video
+                    ref={videoRef}
+                    src="/videos/roofer-repair.mp4"
+                    poster="/images/gallery/gallery-slate-roof.webp"
+                    preload="auto"
+                    muted={isMuted}
+                    loop
+                    playsInline
+                    disablePictureInPicture
+                    onLoadedMetadata={(e) => {
+                      const dur = e.currentTarget.duration;
+                      if (Number.isFinite(dur) && dur > 0) setDuration(dur);
+                    }}
+                    onLoadedData={() => setVideoReady(true)}
                     className={`h-full w-full object-cover transition-opacity duration-300 ${
-                      framesDecoded ? 'opacity-100' : 'opacity-0'
+                      videoReady ? 'opacity-100' : 'opacity-95'
                     }`}
                   />
 
-                  {/* Subtle Architectural Gradient Vignette */}
+                  {/* Subtle Contrast Vignette */}
                   <div
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090f17]/88 via-transparent to-[#090f17]/40"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090f17]/82 via-transparent to-[#090f17]/35"
                     aria-hidden="true"
                   />
 
-                  {/* Live Video Badge */}
-                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 sm:top-4 sm:left-4 sm:right-4">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#111822]/85 px-3 py-1 text-[10px] font-bold tracking-[0.14em] text-white uppercase backdrop-blur-md">
+                  {/* Top Video HUD Badges */}
+                  <div className="absolute top-2.5 right-2.5 left-2.5 flex items-center justify-between gap-2 sm:top-4 sm:right-4 sm:left-4">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#111822]/85 px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] text-white uppercase backdrop-blur-md sm:px-3">
                       <span className="h-2 w-2 rounded-full bg-[#28b0f0]" />
                       <span>
-                        Roof Repair Reel · {activeStage.order} / 0{REPAIR_STAGES.length}
+                        Roofing Showcase · {activeChapter.order} / 0{VIDEO_CHAPTERS.length}
                       </span>
                     </span>
                     <span className="hidden items-center gap-1.5 rounded-full border border-white/15 bg-[#111822]/80 px-2.5 py-1 text-[10px] font-medium text-slate-200 backdrop-blur-md sm:inline-flex">
                       <ArrowDown className="h-3 w-3 text-[#5ec7f8]" aria-hidden="true" />
-                      <span>Scroll or Scrub Video</span>
+                      <span>Scroll or Play Video</span>
                     </span>
                   </div>
 
                   {/* Active Stage Caption Inside Video */}
-                  <div className="absolute right-3 bottom-3 left-3 sm:right-4 sm:bottom-4 sm:left-4">
-                    <div className="rounded-xl border border-white/12 bg-[#111822]/82 px-3.5 py-2.5 backdrop-blur-md">
+                  <div className="absolute right-2.5 bottom-2.5 left-2.5 sm:right-4 sm:bottom-4 sm:left-4">
+                    <div className="rounded-xl border border-white/12 bg-[#111822]/80 px-3 py-2 backdrop-blur-md sm:px-3.5 sm:py-2.5">
                       <div className="flex items-center gap-2 text-xs font-bold text-[#5ec7f8]">
                         <Wrench className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        <span>{activeStage.title}</span>
+                        <span>{activeChapter.title}</span>
                       </div>
                       <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-slate-200 sm:text-xs">
-                        {activeStage.caption}
+                        {activeChapter.caption}
                       </p>
                     </div>
                   </div>
                 </div>
 
-                {/* Integrated Video Transport Scrubber & Step Chapters */}
+                {/* Video Transport Controls & 5 Chapter Buttons */}
                 <div className="border-t border-white/10 bg-[#121a24] px-3 py-2.5 sm:px-4 sm:py-3">
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2 sm:gap-3">
                     <button
                       type="button"
                       onClick={handleTogglePlay}
@@ -453,27 +349,40 @@ export function RooferRepairScrollVideo({
                         step={0.002}
                         value={uiProgress}
                         onChange={(e) => handleScrub(parseFloat(e.target.value))}
-                        aria-label="Scrub through roofer repair video stages"
+                        aria-label="Scrub roof repair video timeline"
                         className="h-2 w-full cursor-pointer accent-[#28b0f0]"
                       />
                       <div className="flex items-center justify-between text-[10px] font-medium text-slate-400">
-                        <span>{activeStage.title}</span>
-                        <span className="tabular-nums text-slate-300">
-                          00:{elapsedSec} / 00:{REEL_DURATION_SEC}.0
+                        <span className="truncate">{activeChapter.title}</span>
+                        <span className="shrink-0 pl-2 tabular-nums text-slate-300">
+                          00:{currentSec} / 00:{totalSec}
                         </span>
                       </div>
                     </div>
+
+                    <button
+                      type="button"
+                      onClick={handleToggleMute}
+                      aria-label={isMuted ? 'Unmute video audio' : 'Mute video audio'}
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-200 transition-colors hover:border-[#28b0f0] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#28b0f0]"
+                    >
+                      {isMuted ? (
+                        <VolumeX className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <Volume2 className="h-4 w-4 text-[#5ec7f8]" aria-hidden="true" />
+                      )}
+                    </button>
                   </div>
 
-                  {/* Quick 6-Stage Repair Selector */}
-                  <div className="mt-2.5 grid grid-cols-6 gap-1">
-                    {REPAIR_STAGES.map((st, idx) => {
-                      const active = idx === activeStageIdx;
+                  {/* 5 Non-Truncated Stage Buttons */}
+                  <div className="mt-2.5 grid grid-cols-5 gap-1">
+                    {VIDEO_CHAPTERS.map((ch, idx) => {
+                      const active = idx === activeChapterIdx;
                       return (
                         <button
-                          key={st.id}
+                          key={ch.id}
                           type="button"
-                          onClick={() => handleSelectStage(idx)}
+                          onClick={() => handleSelectChapter(idx)}
                           aria-pressed={active}
                           className={`min-h-[34px] rounded-md px-1 py-1 text-center text-[10px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#28b0f0] ${
                             active
@@ -481,8 +390,8 @@ export function RooferRepairScrollVideo({
                               : 'bg-white/5 text-slate-300 hover:bg-white/12 hover:text-white'
                           }`}
                         >
-                          <span className="block text-[9px] opacity-80">{st.order}</span>
-                          <span className="block truncate">{st.shortLabel}</span>
+                          <span className="block text-[9px] opacity-80">{ch.order}</span>
+                          <span className="block truncate">{ch.shortLabel}</span>
                         </button>
                       );
                     })}
@@ -534,8 +443,8 @@ export function RooferRepairScrollVideo({
                   <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
                 <span>
-                  Scroll smoothly to scrub through our step-by-step slate &amp;
-                  leadwork repair reel, then continue into our services &amp; gallery.
+                  Scroll smoothly to watch our roofers strip, fit natural Welsh
+                  slate, and finish chimney leadwork—or press play above.
                 </span>
               </div>
             </div>

@@ -26,11 +26,11 @@ import { QuoteSection } from './components/QuoteSection';
 type ActiveRoute = 'home' | 'gallery' | ServiceSlug;
 
 const HOTSPOT_TO_REPAIR_STAGE: Record<HotspotId, number> = {
-  'roof-tiles': 3, // Nailing replacement natural slates
-  'flat-roof': 1, // Membrane & Treated Battens
-  'fascias-gutters': 5, // Completed weatherproof roof & guttering
-  'chimney-repairs': 4, // Stepped Code 4/5 Leadwork around chimney
-  extensions: 0, // Roof strip & full survey
+  'roof-tiles': 1, // Roofer Fitting Natural Slate
+  'flat-roof': 2, // Aged vs. Restored Roof Surface
+  'fascias-gutters': 3, // Stepped Leadwork & Roofline
+  'chimney-repairs': 3, // Stepped Leadwork & Roofline
+  extensions: 0, // Property Overview
 };
 
 function parseRouteFromLocation(): ActiveRoute {
