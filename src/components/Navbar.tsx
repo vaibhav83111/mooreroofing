@@ -23,7 +23,7 @@ export function Navbar({
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/15 bg-[#111822]/90 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:gap-5 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3 lg:gap-5 lg:px-8">
         {/* Brand Identity */}
         <a
           href="/"
@@ -32,12 +32,12 @@ export function Navbar({
             setMobileOpen(false);
             onNavigateHome();
           }}
-          className="group flex min-w-0 shrink items-center gap-2.5 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#28b0f0] sm:gap-3 lg:shrink-0"
+          className="group flex min-w-0 shrink items-center gap-2 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#28b0f0] sm:gap-3 lg:shrink-0"
         >
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded border border-[#28b0f0]/60 bg-[#172230] text-[#28b0f0] transition-colors group-hover:bg-[#28b0f0] group-hover:text-white">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-[#28b0f0]/60 bg-[#172230] text-[#28b0f0] transition-colors group-hover:bg-[#28b0f0] group-hover:text-white sm:h-9 sm:w-9">
             <svg
               viewBox="0 0 24 24"
-              className="h-5 w-5"
+              className="h-4 w-4 sm:h-5 sm:w-5"
               fill="none"
               stroke="currentColor"
               strokeWidth="1.9"
@@ -49,11 +49,12 @@ export function Navbar({
             </svg>
           </div>
           <div className="min-w-0">
-            <span className="block truncate text-xs font-bold tracking-[0.1em] text-white uppercase sm:text-sm sm:tracking-[0.14em]">
+            <span className="block whitespace-nowrap text-[11px] font-bold tracking-[0.05em] text-white uppercase sm:text-sm sm:tracking-[0.14em]">
               P. Moore Roofing Ltd
             </span>
-            <span className="block truncate text-[9px] tracking-[0.11em] text-[#5ec7f8] uppercase sm:text-[10px] sm:tracking-[0.16em]">
-              Est. 1998 · Essex &amp; N. London
+            <span className="block whitespace-nowrap text-[9px] tracking-[0.06em] text-[#5ec7f8] uppercase sm:text-[10px] sm:tracking-[0.16em]">
+              Est. 1998 · Essex
+              <span className="hidden sm:inline"> &amp; N. London</span>
             </span>
           </div>
         </a>
@@ -138,15 +139,16 @@ export function Navbar({
               setMobileOpen(false);
               onRequestQuote();
             }}
-            className="shrink-0 whitespace-nowrap rounded bg-[#28b0f0] px-2.5 py-1.5 text-[10px] font-bold tracking-[0.1em] text-white uppercase shadow-sm transition-all hover:bg-[#49bef4] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-3.5 sm:py-2 sm:text-[11px] sm:tracking-[0.12em]"
+            className="min-h-[38px] shrink-0 whitespace-nowrap rounded bg-[#28b0f0] px-2.5 py-1.5 text-[10px] font-bold tracking-[0.08em] text-white uppercase shadow-sm transition-all hover:bg-[#49bef4] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:min-h-[40px] sm:px-3.5 sm:py-2 sm:text-[11px] sm:tracking-[0.12em]"
           >
-            Free Quote
+            <span className="sm:hidden">Quote</span>
+            <span className="hidden sm:inline">Free Quote</span>
           </button>
 
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded border border-white/20 text-white lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded border border-white/20 text-white lg:hidden"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
           >

@@ -104,8 +104,8 @@ export const HOTSPOTS: HotspotData[] = [
       target: [-0.1, 6.1, 1.3],
     },
     cameraMobile: {
-      position: [-3.6, 8.8, 9.0],
-      target: [0.0, 6.0, 1.2],
+      position: [-4.2, 8.8, 11.4],
+      target: [0.0, 4.9, 1.2],
     },
     highlights: [
       'Natural Welsh & Spanish slate, clay and concrete tile systems',
@@ -129,8 +129,8 @@ export const HOTSPOTS: HotspotData[] = [
       target: [-5.5, 3.2, 0.4],
     },
     cameraMobile: {
-      position: [-9.8, 6.8, 8.0],
-      target: [-5.5, 3.2, 0.4],
+      position: [-10.2, 7.2, 10.6],
+      target: [-5.5, 2.2, 0.4],
     },
     highlights: [
       'GRP fibreglass, EPDM rubber and high-performance torch-on felt',
@@ -154,8 +154,8 @@ export const HOTSPOTS: HotspotData[] = [
       target: [-1.2, 4.9, 3.3],
     },
     cameraMobile: {
-      position: [-2.6, 5.6, 10.2],
-      target: [-1.0, 4.9, 3.3],
+      position: [-3.0, 5.6, 12.6],
+      target: [-1.0, 3.9, 3.3],
     },
     highlights: [
       'Full-replacement uPVC and aluminium fascia, soffit and bargeboard systems',
@@ -179,8 +179,8 @@ export const HOTSPOTS: HotspotData[] = [
       target: [-3.7, 6.9, 0.05],
     },
     cameraMobile: {
-      position: [-9.0, 8.9, 6.4],
-      target: [-3.7, 6.8, 0.05],
+      position: [-9.8, 8.8, 8.8],
+      target: [-3.7, 5.8, 0.05],
     },
     highlights: [
       'Stepped Code 4 & Code 5 lead flashing, back gutters and valleys',
@@ -204,8 +204,8 @@ export const HOTSPOTS: HotspotData[] = [
       target: [-5.2, 1.7, 1.2],
     },
     cameraMobile: {
-      position: [-9.4, 3.4, 10.2],
-      target: [-5.2, 1.7, 1.2],
+      position: [-9.8, 3.6, 12.6],
+      target: [-5.2, 0.85, 1.2],
     },
     highlights: [
       'Single and double-storey rear and side residential extensions',

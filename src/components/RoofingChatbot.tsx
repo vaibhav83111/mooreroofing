@@ -445,14 +445,14 @@ export function RoofingChatbot({
             <div ref={scrollEndRef} />
           </div>
 
-          {/* Quick Prompt Chips */}
-          <div className="no-scrollbar flex gap-1.5 overflow-x-auto border-t border-slate-200 bg-white px-3 py-2">
+          {/* Quick Prompt Chips (wrapped cleanly so all topics are immediately tappable on mobile) */}
+          <div className="flex flex-wrap gap-1.5 border-t border-slate-200 bg-white px-3 py-2">
             {QUICK_PROMPTS.map((chip) => (
               <button
                 key={chip}
                 type="button"
                 onClick={() => sendMessage(chip)}
-                className="shrink-0 rounded-full border border-slate-200 bg-[#f6f9fc] px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition-colors hover:border-[#28b0f0] hover:text-[#117eb5]"
+                className="rounded-full border border-slate-200 bg-[#f6f9fc] px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition-colors hover:border-[#28b0f0] hover:text-[#117eb5]"
               >
                 {chip}
               </button>
@@ -473,12 +473,12 @@ export function RoofingChatbot({
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about roofs, repairs, areas or quotes..."
               aria-label="Ask P. Moore Roofing Assistant"
-              className="flex-1 rounded-lg border border-slate-300 bg-[#f8fafd] px-3 py-2 text-xs text-[#111923] placeholder-slate-400 focus:border-[#28b0f0] focus:bg-white focus:outline-none"
+              className="flex-1 rounded-lg border border-slate-300 bg-[#f8fafd] px-3 py-2 text-base text-[#111923] placeholder-slate-400 focus:border-[#28b0f0] focus:bg-white focus:outline-none sm:text-xs"
             />
             <button
               type="submit"
               aria-label="Send message"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#28b0f0] text-white transition-colors hover:bg-[#1a96d1]"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#28b0f0] text-white transition-colors hover:bg-[#1a96d1] sm:h-8 sm:w-8"
             >
               <Send className="h-3.5 w-3.5" />
             </button>

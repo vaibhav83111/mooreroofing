@@ -185,10 +185,10 @@ export default function SceneExperience(props: SceneExperienceProps) {
         dpr={dpr}
         frameloop={shouldRenderLoop ? 'always' : 'never'}
         camera={{
-          fov: props.isMobile ? 46 : 38,
+          fov: props.isMobile ? 52 : 38,
           near: 0.2,
           far: 120,
-          position: [-10.8, 5.6, 17.8],
+          position: props.isMobile ? [-7.0, 7.2, 35.0] : [-10.8, 5.6, 17.8],
         }}
         gl={{
           antialias: !props.isMobile,

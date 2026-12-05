@@ -24,8 +24,8 @@ const HERO_DESKTOP = {
 };
 
 const HERO_MOBILE = {
-  pos: [-7.8, 6.2, 18.8] as [number, number, number],
-  target: [-1.0, 3.1, 0.4] as [number, number, number],
+  pos: [-7.0, 7.2, 35.0] as [number, number, number],
+  target: [-1.5, 0.95, 0.4] as [number, number, number],
 };
 
 const EXPLODED_DESKTOP = {
@@ -34,31 +34,31 @@ const EXPLODED_DESKTOP = {
 };
 
 const EXPLODED_MOBILE = {
-  pos: [-10.6, 12.0, 16.4] as [number, number, number],
-  target: [0.3, 5.6, 0.2] as [number, number, number],
+  pos: [-11.2, 12.2, 23.2] as [number, number, number],
+  target: [0.1, 3.6, 0.2] as [number, number, number],
 };
 
 function interpolateScrollPose(t: number, isMobile: boolean) {
   const hero = isMobile ? HERO_MOBILE : HERO_DESKTOP;
   // Stage 1: Upper Hipped Slate Roof & Skylights
   const stageRoof = isMobile
-    ? { pos: [-3.8, 8.8, 8.6], target: [0.1, 6.1, 1.2] }
+    ? { pos: [-4.2, 9.2, 11.4], target: [0.1, 4.7, 1.2] }
     : { pos: [-3.4, 8.4, 7.6], target: [0.0, 6.1, 1.2] };
   // Stage 2: Left External Chimney Stack & Leadwork
   const stageChimney = isMobile
-    ? { pos: [-9.0, 8.8, 6.4], target: [-3.6, 6.8, 0.05] }
+    ? { pos: [-9.8, 8.8, 9.2], target: [-3.6, 5.6, 0.05] }
     : { pos: [-8.4, 8.4, 5.4], target: [-3.6, 6.8, 0.05] };
   // Stage 3: Fascias, Soffits & Gutters
   const stageRoofline = isMobile
-    ? { pos: [-2.6, 5.5, 10.2], target: [-0.8, 4.7, 3.3] }
+    ? { pos: [-2.8, 5.4, 12.8], target: [-0.8, 3.6, 3.3] }
     : { pos: [-2.6, 5.2, 8.8], target: [-0.8, 4.7, 3.3] };
   // Stage 4: Left Flat Roof Extension & Bi-Fold Kitchen Interior
   const stageExtension = isMobile
-    ? { pos: [-9.6, 3.8, 9.8], target: [-5.2, 1.8, 1.2] }
+    ? { pos: [-9.8, 3.8, 12.6], target: [-5.2, 0.9, 1.2] }
     : { pos: [-9.0, 3.6, 8.6], target: [-5.2, 1.8, 1.2] };
   // Stage 5: Wider elevated exit view
   const wideProperty = isMobile
-    ? { pos: [-9.8, 7.2, 19.2], target: [-1.0, 2.8, 0.2] }
+    ? { pos: [-8.4, 7.2, 26.5], target: [-1.2, 1.3, 0.2] }
     : { pos: [-10.4, 6.8, 16.8], target: [-1.0, 2.8, 0.2] };
 
   const lerp3 = (
@@ -366,7 +366,7 @@ export function CameraRig({
       enablePan={false}
       enableZoom={false}
       minDistance={4.4}
-      maxDistance={25}
+      maxDistance={isMobile ? 42 : 26}
       minPolarAngle={0.2}
       maxPolarAngle={Math.PI / 2 - 0.06}
       rotateSpeed={0.72}

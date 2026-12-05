@@ -365,54 +365,54 @@ export function App() {
                 />
               </div>
 
-              {/* Controlled Contrast Scrims (Keep House Bright, Keep Left Hero Text High Contrast) */}
+              {/* Controlled Contrast Scrims (Mobile anchors contrast toward bottom sheet while keeping upper 3D house crystal clear; Desktop keeps left hero contrast) */}
               <div
-                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#111822]/85 via-[#111822]/30 to-transparent md:w-[54%]"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#111822]/94 via-[#111822]/65 to-transparent md:inset-y-0 md:right-auto md:h-auto md:w-[54%] md:bg-gradient-to-r md:from-[#111822]/85 md:via-[#111822]/30 md:to-transparent"
                 aria-hidden="true"
               />
               <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#111822]/85 via-[#111822]/40 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#111822]/90 via-[#111822]/45 to-transparent md:h-36"
                 aria-hidden="true"
               />
               <div
-                className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#111822]/70 to-transparent"
+                className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#111822]/75 to-transparent md:h-20"
                 aria-hidden="true"
               />
 
-              {/* HERO BRANDING & HEADLINE */}
+              {/* HERO BRANDING & HEADLINE (Mobile sits cleanly in lower compact band below 3D house; Desktop stays left hero overlay) */}
               <div
-                className={`pointer-events-none absolute inset-x-0 top-20 z-20 px-4 transition-all duration-500 sm:top-24 sm:px-6 lg:px-8 ${
+                className={`pointer-events-none absolute inset-x-0 bottom-[100px] z-20 px-3 transition-all duration-500 sm:px-6 md:top-24 md:bottom-auto lg:px-8 ${
                   activeChapterIdx > 0 || activeHotspot !== null || isExploded
-                    ? 'invisible pointer-events-none opacity-0 -translate-y-3'
+                    ? 'invisible pointer-events-none opacity-0 translate-y-2 md:-translate-y-3 md:translate-y-0'
                     : 'visible opacity-100 translate-y-0'
                 }`}
               >
                 <div className="mx-auto max-w-7xl">
-                  <div className="max-w-lg rounded-2xl border border-white/15 bg-[#121a24]/70 p-4 backdrop-blur-md md:border-none md:bg-transparent md:p-0 md:backdrop-blur-none">
-                    <p className="inline-flex items-center gap-2 rounded-full border border-[#28b0f0]/50 bg-[#14202e]/90 px-3 py-1 text-[10px] font-bold tracking-[0.18em] text-[#5ec7f8] uppercase">
-                      <ShieldCheck className="h-3.5 w-3.5 text-[#28b0f0]" aria-hidden="true" />
+                  <div className="max-w-lg rounded-xl border border-white/15 bg-[#121a24]/82 p-3 backdrop-blur-md md:rounded-2xl md:border-none md:bg-transparent md:p-0 md:backdrop-blur-none">
+                    <p className="inline-flex items-center gap-1.5 rounded-full border border-[#28b0f0]/50 bg-[#14202e]/90 px-2.5 py-0.5 text-[9px] font-bold tracking-[0.12em] text-[#5ec7f8] uppercase sm:gap-2 sm:px-3 sm:py-1 sm:text-[10px] sm:tracking-[0.18em]">
+                      <ShieldCheck className="h-3 w-3 shrink-0 text-[#28b0f0] sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                       <span>Established 1998 | Essex &amp; North London</span>
                     </p>
 
-                    <h1 className="font-display mt-3 text-4xl leading-[1.03] font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                      Built to Protect.
-                      <br />
-                      <span className="text-[#5ec7f8]">Crafted to Last.</span>
+                    <h1 className="font-display mt-2 text-[25px] leading-[1.06] font-semibold tracking-tight text-white sm:mt-3 sm:text-5xl lg:text-6xl">
+                      Built to Protect.{' '}
+                      <span className="text-[#5ec7f8] md:block">Crafted to Last.</span>
                     </h1>
 
-                    <p className="mt-3 max-w-md text-xs leading-relaxed text-slate-100 sm:mt-4 sm:text-base">
+                    <p className="mt-1.5 hidden max-w-md text-[11px] leading-snug text-slate-200 min-[400px]:line-clamp-2 sm:mt-4 sm:block sm:text-base sm:leading-relaxed">
                       Expert roofing and building solutions across Essex and
                       North London. Quality workmanship backed by over 25 years
                       of experience.
                     </p>
 
-                    <div className="pointer-events-auto mt-4 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-3">
+                    <div className="pointer-events-auto mt-2.5 grid grid-cols-2 gap-2 sm:mt-6 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                       <button
                         type="button"
                         onClick={() => handleRequestQuote()}
-                        className="rounded-lg bg-[#28b0f0] px-5 py-3 text-[11px] font-bold tracking-[0.14em] text-white uppercase shadow-lg transition-all hover:bg-[#49bef4] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-6 sm:py-3.5 sm:text-xs"
+                        className="min-h-[40px] rounded-lg bg-[#28b0f0] px-2.5 py-2 text-[10px] font-bold tracking-[0.08em] text-white uppercase shadow-lg transition-all hover:bg-[#49bef4] focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:px-6 sm:py-3.5 sm:text-xs sm:tracking-[0.14em]"
                       >
-                        REQUEST A FREE QUOTE
+                        <span className="sm:hidden">Free Quote</span>
+                        <span className="hidden sm:inline">REQUEST A FREE QUOTE</span>
                       </button>
                       <a
                         href="#services-overview"
@@ -422,9 +422,10 @@ export function App() {
                             .getElementById('services-overview')
                             ?.scrollIntoView({ behavior: 'smooth' });
                         }}
-                        className="rounded-lg border border-white/35 bg-[#131d29]/80 px-5 py-3 text-[11px] font-bold tracking-[0.14em] text-white uppercase backdrop-blur-md transition-colors hover:border-[#28b0f0] hover:text-[#5ec7f8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#28b0f0] sm:px-6 sm:py-3.5 sm:text-xs"
+                        className="inline-flex min-h-[40px] items-center justify-center rounded-lg border border-white/35 bg-[#131d29]/85 px-2.5 py-2 text-center text-[10px] font-bold tracking-[0.08em] text-white uppercase backdrop-blur-md transition-colors hover:border-[#28b0f0] hover:text-[#5ec7f8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#28b0f0] sm:px-6 sm:py-3.5 sm:text-xs sm:tracking-[0.14em]"
                       >
-                        EXPLORE OUR SERVICES
+                        <span className="sm:hidden">Our Services</span>
+                        <span className="hidden sm:inline">EXPLORE OUR SERVICES</span>
                       </a>
                     </div>
 
@@ -443,11 +444,11 @@ export function App() {
 
               {/* Interactive Scroll Stage Options Card + Clickable Stage Rail */}
               {activeChapterIdx > 0 && !activeHotspot && !isExploded && (
-                <div className="pointer-events-none absolute top-20 left-4 right-4 z-20 sm:top-24 sm:left-6 lg:left-8">
+                <div className="pointer-events-none absolute inset-x-3 bottom-[100px] z-20 sm:inset-x-6 md:top-24 md:bottom-auto lg:left-8 lg:right-8">
                   <div className="mx-auto flex max-w-7xl flex-col gap-3 md:flex-row md:items-start md:justify-between">
-                    <div className="pointer-events-auto max-w-md rounded-2xl border border-[#28b0f0]/40 bg-[#121a24]/92 p-4 shadow-2xl backdrop-blur-xl sm:p-5">
+                    <div className="pointer-events-auto max-w-md rounded-xl border border-[#28b0f0]/40 bg-[#121a24]/92 p-3 shadow-2xl backdrop-blur-xl sm:rounded-2xl sm:p-5">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-bold tracking-[0.18em] text-[#5ec7f8] uppercase">
+                        <span className="text-[10px] font-bold tracking-[0.16em] text-[#5ec7f8] uppercase">
                           {activeChapter.eyebrow}
                         </span>
                         <span className="shrink-0 whitespace-nowrap rounded-full bg-[#28b0f0]/20 px-2.5 py-0.5 text-[10px] font-bold text-[#5ec7f8]">
@@ -455,22 +456,22 @@ export function App() {
                         </span>
                       </div>
 
-                      <h2 className="font-display mt-1.5 text-2xl font-semibold text-white sm:text-3xl">
+                      <h2 className="font-display mt-1 text-xl font-semibold text-white sm:mt-1.5 sm:text-3xl">
                         {activeChapter.title}
                       </h2>
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-200 sm:text-sm">
+                      <p className="mt-1 line-clamp-2 text-xs leading-snug text-slate-200 sm:mt-1.5 sm:line-clamp-none sm:text-sm sm:leading-relaxed">
                         {activeChapter.body}
                       </p>
 
                       {/* Actionable Options for Current Scroll Stage */}
-                      <div className="mt-4 flex flex-wrap gap-2">
+                      <div className="mt-2.5 flex flex-wrap gap-1.5 sm:mt-4 sm:gap-2">
                         {activeChapter.hotspotId && (
                           <button
                             type="button"
                             onClick={() =>
                               handleSelectHotspot(activeChapter.hotspotId!)
                             }
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-[#28b0f0] px-3.5 py-2 text-[11px] font-bold tracking-wider text-white uppercase shadow transition-colors hover:bg-[#49bef4]"
+                            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#28b0f0] px-3 py-1.5 text-[10px] font-bold tracking-wider text-white uppercase shadow transition-colors hover:bg-[#49bef4] sm:px-3.5 sm:py-2 sm:text-[11px]"
                           >
                             <Compass className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Inspect Close-Up</span>
@@ -480,10 +481,10 @@ export function App() {
                           <button
                             type="button"
                             onClick={handleToggleExploded}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-[#28b0f0]/60 bg-[#28b0f0]/15 px-3.5 py-2 text-[11px] font-bold tracking-wider text-[#5ec7f8] uppercase transition-colors hover:bg-[#28b0f0] hover:text-white"
+                            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#28b0f0]/60 bg-[#28b0f0]/15 px-3 py-1.5 text-[10px] font-bold tracking-wider text-[#5ec7f8] uppercase transition-colors hover:bg-[#28b0f0] hover:text-white sm:px-3.5 sm:py-2 sm:text-[11px]"
                           >
                             <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Explore Roof Layers</span>
+                            <span>Explore Roof</span>
                           </button>
                         )}
                         {activeChapter.serviceSlug && (
@@ -492,7 +493,7 @@ export function App() {
                             onClick={() =>
                               navigateService(activeChapter.serviceSlug!)
                             }
-                            className="inline-flex items-center gap-1 rounded-lg border border-white/25 bg-white/5 px-3 py-2 text-[11px] font-semibold text-white transition-colors hover:border-[#28b0f0] hover:text-[#5ec7f8]"
+                            className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-white/25 bg-white/5 px-2.5 py-1.5 text-[10px] font-semibold text-white transition-colors hover:border-[#28b0f0] hover:text-[#5ec7f8] sm:px-3 sm:py-2 sm:text-[11px]"
                           >
                             <span>{activeChapter.ctaLabel}</span>
                             <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -873,7 +874,7 @@ export function App() {
       {/* =========================================================
           FOOTER
          ========================================================= */}
-      <footer className="border-t border-white/10 bg-[#111822] py-12 text-white">
+      <footer className="border-t border-white/10 bg-[#111822] pt-12 pb-24 text-white sm:py-12">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
           <div>
             <div className="text-sm font-bold tracking-[0.14em] text-white uppercase">
